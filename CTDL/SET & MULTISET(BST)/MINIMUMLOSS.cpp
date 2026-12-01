@@ -1,43 +1,25 @@
 #include <bits/stdc++.h>
+
 using namespace std;
 
-using ll = long long;
-#define task "TPATH"
+#ifdef LOCAL
+#include "../algo/debug.h"
+#else
+#define debug(...) 42
+#endif
 
-void solve() {
-    int n; 
-    cin >> n;
-    vector <ll> p;
-    set <ll> mySet;
-    p.resize(n+5);
-    for(int i = 1; i <= n; i++){
-        cin >> p[i];
-    }
-    ll ans = 1000000000000000007LL;
-    for(int i = 1; i <= n; i++){
-        set <ll>::iterator it = mySet.upper_bound(p[i]);
-        ll lastprice = *it;
-        if(lastprice > p[i]){
-            ans = min(ans,lastprice - p[i]);
-        }
-        mySet.insert(p[i]);
-    }
-    cout << ans;
-}
+#define TASK "TENBAI"
 
 int main() {
-    ios_base::sync_with_stdio(false);
-    cin.tie(NULL);
-
-    if (fopen(task ".INP", "r")) {
-        freopen(task ".INP", "r", stdin);
-        freopen(task ".OUT", "w", stdout);
-    }
-
-    int t = 1;
-    // cin >> t;5
-    while (t--) {
-        solve();
-    }
-    return 0;
+  ios::sync_with_stdio(false);
+  cin.tie(0);
+  if (fopen(TASK ".INP", "r")) {
+    freopen(TASK ".INP", "r", stdin);
+    freopen(TASK ".OUT", "w", stdout);
+  int tt;
+  cin >> tt;
+  while (tt--) {
+    
+  }
+  return 0;
 }
