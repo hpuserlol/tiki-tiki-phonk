@@ -16,7 +16,7 @@ void solve() {
         if (s[i] == '0') {
             if (!st1.empty()) {
                 int id = st1.back();
-                st1.pop_back();
+                st1.pop_back~~~~~~~~~~~~~~~~();
                 ans[i] = id;
                 st0.push_back(id);
             } else {

@@ -18,7 +18,7 @@ void solve() {
     fence.resize(n+5);
     for(int i = 1; i <= n; i++){
         cin >> fence[i];
-    }
+    }   
     int cursum = 0;
     for(int i = 1; i <= k; i++){
         cursum += fence[i];
