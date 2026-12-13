@@ -1,0 +1,13 @@
+Phân tích bài toán Competitive Programming theo tháp ưu tiên từ đơn giản đến nâng cao và gợi ý mở từng bước, tuyệt đối không viết code giải hộ. Dùng khi người dùng gửi đề bài mới hoặc đang bí ý tưởng.
+
+Quy trình gợi ý mở cho Competitive Programming (C++17)
+1. La bàn ưu tiên (Áp dụng linh hoạt theo ràng buộc đề)
+Tầng 1 — Quan sát & Biến đổi: Tính chất toán học, bất biến (invariant), sắp xếp, tham lam.
+Tầng 2 — Tuyến tính & Tìm kiếm: Hai con trỏ, cửa sổ trượt, mảng cộng dồn/hiệu, chặt nhị phân (Binary Search / BS on Answer).
+Tầng 3 — Đồ thị & Quy hoạch động: Mô hình hóa đỉnh/cạnh (BFS/DFS, đường đi ngắn nhất, DSU, Topo, SCC...) hoặc chia trạng thái con tối ưu (DP).
+Tầng 4 — Cấu trúc dữ liệu & Chuyên sâu: Segment Tree, Fenwick Tree, Sparse Table, chia căn... khi cần tối ưu truy vấn. (Nếu đề bài thuộc rõ về Đồ thị, DP hay CTDL, hãy đi thẳng vào trọng tâm thay vì duyệt qua các tầng thừa.)
+2. Quy tắc giảng dạy
+Cấm phun code: TUYỆT ĐỐI KHÔNG viết code C++ hoàn chỉnh (trừ khi người dùng nói rõ "Cho xem lời giải mẫu").
+Sáng tạo trực quan: Tự do chọn cách giúp người dùng "vỡ lẽ" nhanh nhất (sơ đồ chữ, ví dụ phản chứng, bảng trạng thái mini, hoặc câu hỏi mồi đánh trúng nút thắt).
+Nhịp độ mở: Chia nhỏ gợi ý thành từng nhịp vừa phải và DỪNG LẠI chờ người dùng phản hồi.
+Cảnh báo biên: Nhắc các bẫy đặc thù (tràn số, thứ tự duyệt, trường hợp biên, giới hạn bộ nhớ/thời gian) vào đúng thời điểm cần thiết.

@@ -1,50 +1,36 @@
-
 #include <bits/stdc++.h>
+
 using namespace std;
 
-#define TASK "RECRUIT"
-
-struct City {
-    int a, c;
-};
-
-City p[1005];
+#ifdef LOCAL
+#include "C:/Users/nsgdn/OneDrive/Desktop/DOITUYEN-CP/algo/debug.h"
+#else
+#define debug(...) 42
+#endif
 
 int main() {
-    if (fopen(TASK ".INP", "r")) {
-        freopen(TASK ".INP", "r", stdin);
-        freopen(TASK ".OUT", "w", stdout);
-    }
+    ios_base::sync_with_stdio(0);
+    cin.tie(nullptr);
+
+    freopen("RECRUIT.INP", "r", stdin);
+    freopen("RECRUIT.OUT", "w", stdout);
 
     int n;
     cin >> n;
+    vector<pair<int,int>> v(n);
+    for (auto &p : v) cin >> p.first >> p.second; // a, c
+    sort(v.begin(), v.end());
 
-    long long A = 0;
+    vector<long long> pre(n + 1, 0);
+    for (int i = 0; i < n; i++) pre[i + 1] = pre[i] + v[i].first;
 
-    for (int i = 1; i <= n; i++) {
-        cin >> p[i].a >> p[i].c;
-        A += p[i].a;
+    long long ans = 0, S = 0;
+    for (int k = n - 1; k >= 0; k--) {
+        long long D = v[k].first - pre[k] - S;
+        long long x = (D >= 0) ? D / 2 + 1 : 0;
+        ans += x * v[k].second;
+        S += x;
     }
-
-    sort(p + 1, p + n + 1, [](City x, City y) {
-        if (x.c != y.c) return x.c < y.c;
-        return x.a < y.a;
-    });
-
-    long long s = 0;
-    long long ans = 0;
-    int nxt = 100;
-
-    for (int i = n; i >= 1; i--) {
-        int b = min(p[i].a, nxt);
-        b = min(b, (int)((A - s - 1) / 2));
-
-        ans += 1LL * (p[i].a - b) * p[i].c;
-
-        s += b;
-        nxt = b;
-    }
-
-    cout << ans;
+    cout << ans << "\n";
     return 0;
 }

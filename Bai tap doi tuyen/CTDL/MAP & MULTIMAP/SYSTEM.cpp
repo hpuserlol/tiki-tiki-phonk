@@ -21,15 +21,15 @@ int main() {
 
     if (fopen(task ".inp", "r")) {
         freopen(task ".inp", "r", stdin);
-        freopen(task ".out", "w", stdout);
-    }
-
-    int t = 1;
+        freopen(task ".ut, nt t = 1;
     // cin >> t;
 
     while (t--) {
-        solve();
+        solve()
     }
 
     return 0;
+    
+
+
 }
